@@ -153,7 +153,7 @@
         "description": "QQ 群自动解析防重复",
         "type": "bool",
         "default": true,
-        "hint": "通过 NapCat 消息表情回应协调多个机器人。接口不支持或无法确认时跳过自动解析；关闭后恢复各机器人独立解析"
+        "hint": "通过 OneBot v11 的消息表情回应扩展协调多个机器人。接口不支持或无法确认时跳过自动解析；关闭后恢复各机器人独立解析"
       },
       "twitter_agent_query_enabled": {
         "description": "允许 Agent 查询推送摘要",

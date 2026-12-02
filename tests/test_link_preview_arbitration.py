@@ -33,7 +33,7 @@ class SharedReactions:
         async def call_action(action, **params):
             self.calls.append(action)
             assert str(params["self_id"]) == str(bot_id)
-            # NapCat assigns local message IDs per connected account.
+            # Model a OneBot implementation that assigns message IDs per account.
             message = int(params["message_id"]) - bot_id * 1000
             if action == "set_msg_emoji_like":
                 emoji = str(params["emoji_id"])
