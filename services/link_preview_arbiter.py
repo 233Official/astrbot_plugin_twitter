@@ -26,7 +26,7 @@ def is_qq_group_event(event: Any) -> bool:
 
 
 async def _reaction_users(call: _CallAction, emoji: str) -> set[int]:
-    # aiocqhttp 解包 OneBot 响应的 data；NapCat 内层仍有独立的 result。
+    # aiocqhttp 解包 OneBot 响应的 data；此扩展还要求 data.result 为 0。
     data = await call(
         "fetch_emoji_like", emojiId=emoji, emojiType="1", count=20, cookie=""
     )
@@ -59,7 +59,7 @@ async def _set_reaction(call: _CallAction, emoji: str) -> None:
 async def claim_link_preview(event: Any) -> bool:
     """只有确认本账号的获胜回应可见后，才允许自动解析。"""
     try:
-        # 使用当前适配器的本地消息 ID；NapCat 将它解析为群和消息序号。
+        # 使用当前 OneBot 实现随事件给出的消息 ID，不在账号之间传递。
         message_id = int(
             str(getattr(getattr(event, "message_obj", None), "message_id", ""))
         )
